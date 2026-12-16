@@ -1,0 +1,215 @@
+@use '@/src/styles/variables' as *;
+
+.places:global(.container) {
+  padding-inline: 0;
+}
+
+.intro,
+.empty {
+  margin-inline: var(--gutter);
+}
+
+.filters {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin: 59px 0 67px;
+  font: 16px $font-heading;
+}
+.tabs,
+.slider {
+  display: flex;
+  align-items: center;
+  height: $control-height;
+  border: 1px solid $overlay;
+  border-radius: 100px;
+  padding: 4px;
+}
+.tabs {
+  width: min(100%, 408px);
+  button {
+    position: relative;
+    isolation: isolate;
+    flex: auto;
+    height: 40px;
+    padding: 0 clamp(4px, 1.1vw, 16px);
+    border-radius: 100px;
+    &[aria-pressed='true'] {
+      color: white;
+    }
+    &:hover {
+      background: #eee;
+    }
+    span {
+      position: absolute;
+      inset: 0;
+      background: black;
+      border-radius: inherit;
+      z-index: -1;
+    }
+  }
+}
+.slider {
+  width: min(100%, 408px);
+}
+.rail {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: 1;
+  height: $handle-size;
+  user-select: none;
+  touch-action: none;
+  cursor: pointer;
+}
+.line {
+  position: relative;
+  flex: 1;
+  margin-inline: calc($handle-size / 2);
+  height: 10px;
+  background: $track;
+  span {
+    position: absolute;
+    height: 100%;
+    background: black;
+    border-radius: inherit;
+  }
+  border-radius: 5px;
+}
+.rail[data-dragging='false'] .line span {
+  transition:
+    left 0.25s ease-out,
+    right 0.25s ease-out;
+}
+.marks {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+}
+.marks span {
+  display: grid;
+  place-items: center;
+  width: $handle-size;
+  height: $handle-size;
+  border-radius: 50%;
+  font-size: 14px;
+  letter-spacing: normal;
+  color: white;
+  background: $track;
+}
+.marks span[data-active='true'] {
+  background: black;
+}
+.thumb {
+  box-shadow:
+    0 0 0 2px white,
+    0 0 0 3px black;
+  display: block;
+  width: $handle-size;
+  height: $handle-size;
+  border-radius: 50%;
+  cursor: grab;
+  &:active {
+    cursor: grabbing;
+    box-shadow:
+      0 0 0 2px white,
+      0 0 0 4px black;
+  }
+}
+.carousel {
+  padding-inline-start: var(--gutter);
+  overflow: hidden;
+}
+.track {
+  display: flex;
+  gap: $card-gap;
+  touch-action: pan-y pinch-zoom;
+  cursor: grab;
+  &:active {
+    cursor: grabbing;
+  }
+}
+.slide {
+  flex: 0 0 min(400px, 92%);
+  min-width: 0;
+  &:last-child {
+    margin-right: var(--gutter);
+  }
+}
+.controls {
+  display: flex;
+  align-items: center;
+  margin: 28px var(--gutter) 0;
+  gap: 12px;
+  font: 16px $font-heading;
+  font-variant-numeric: tabular-nums;
+  button {
+    width: 42px;
+    height: 42px;
+    border: 1px solid;
+    border-radius: 50%;
+    font-size: 22px;
+    &[aria-disabled='true'] {
+      cursor: default;
+      color: $track;
+    }
+    &:hover:not([aria-disabled='true']) {
+      background: black;
+      color: white;
+    }
+  }
+}
+.progress {
+  flex: 1;
+  height: 3px;
+  background: $surface;
+  margin-right: 12px;
+  span {
+    display: block;
+    height: 100%;
+    background: black;
+    transform-origin: left;
+    transition: transform 0.25s;
+  }
+}
+.empty {
+  text-align: center;
+  padding: 80px 0;
+  background: $surface;
+  border-radius: $card-radius;
+  button {
+    margin-top: 16px;
+    background: black;
+    color: white;
+    padding: 8px 20px;
+    border-radius: 40px;
+  }
+}
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+@media (max-width: 960px) {
+  .filters {
+    flex-direction: column;
+    gap: 36px;
+  }
+}
+
+@media (max-width: $mobile) {
+  .filters {
+    margin: 36px 0 50px;
+  }
+}
+@media (max-width: 620px) {
+  .tabs {
+    font-size: clamp(13px, 4vw, 16px);
+  }
+}

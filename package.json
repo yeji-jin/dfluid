@@ -1,0 +1,31 @@
+{
+  "name": "dfluid",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "format": "prettier --write src api index.html vite.config.ts tsconfig.json",
+    "format:check": "prettier --check src api index.html vite.config.ts tsconfig.json"
+  },
+  "dependencies": {
+    "@fontsource/exo-2": "^5.3.1",
+    "@fontsource/montserrat": "^5.3.1",
+    "@radix-ui/react-slider": "^1.6.4",
+    "embla-carousel-react": "^8.6.0",
+    "motion": "^12.43.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^5.2.0",
+    "prettier": "3.10.3",
+    "sass": "^1.109.0",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.8"
+  }
+}

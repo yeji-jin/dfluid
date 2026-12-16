@@ -1,0 +1,86 @@
+@use '@/src/styles/variables' as *;
+
+.newsletter {
+  position: relative;
+  background: #222 center / cover;
+  color: white;
+  text-align: center;
+  box-shadow: inset 0 0 0 100vmax $overlay;
+  :global(.container) {
+    min-height: 740px;
+    padding-top: 152px;
+  }
+  p {
+    margin: 23px 0 32px;
+    color: #fffc;
+  }
+  small {
+    display: block;
+    border-top: 1px solid rgb(255 255 255 / 50%);
+    padding-top: 32px;
+    font: 14px/22px $font-body;
+    color: #fff9;
+  }
+  form {
+    max-width: 500px;
+    margin: 106px auto 0;
+    font: 16px $font-heading;
+  }
+  label {
+    font-weight: 700;
+  }
+}
+.field {
+  display: flex;
+  margin-top: 16px;
+  height: $control-height;
+  background: rgb(255 255 255 / 10%);
+  backdrop-filter: blur(5px);
+  border: 1px solid white;
+  border-radius: 7px;
+  transition: border-color 0.2s;
+  &:focus-within {
+    box-shadow: 0 0 0 3px #fff4;
+  }
+  input {
+    flex: 1;
+    min-width: 0;
+    padding-left: 16px;
+    outline: none;
+  }
+  input::placeholder {
+    color: white;
+  }
+  button {
+    width: 56px;
+    display: grid;
+    place-items: center;
+  }
+  button:disabled {
+    opacity: 0.45;
+  }
+  &[data-state='valid'],
+  &[data-state='submitted'] {
+    border-color: $valid;
+  }
+  &[data-state='invalid'] {
+    border-color: $invalid;
+  }
+}
+.feedback {
+  margin-top: 8px;
+  text-align: left;
+  span {
+    color: $invalid;
+  }
+}
+
+@media (max-width: $mobile) {
+  .newsletter :global(.container) {
+    padding-block: 72px;
+    min-height: auto;
+  }
+  .newsletter form {
+    margin-top: 60px;
+  }
+}

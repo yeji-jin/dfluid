@@ -1,0 +1,115 @@
+@use '@/src/styles/variables' as *;
+
+.profiles {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 48px $card-gap;
+  margin-top: 134px;
+  padding-bottom: 32px;
+  img {
+    border-radius: 50%;
+    transition: transform 0.3s;
+  }
+  article:hover img {
+    transform: scale(1.05);
+  }
+  h2 {
+    margin-top: 40px;
+  }
+  p {
+    margin: 24px 0;
+    color: #000c;
+  }
+  button {
+    color: $accent;
+    font: 700 18px/30px $font-heading;
+    text-decoration: none;
+    &:hover,
+    &:focus-visible {
+      color: $accent-hover;
+      text-decoration: underline;
+    }
+  }
+}
+
+@media (max-width: $mobile) {
+  .profiles {
+    grid-template-columns: 1fr;
+    margin-top: 56px;
+    padding-bottom: 0;
+  }
+  .profiles h2 {
+    margin-top: 20px;
+  }
+  .profiles p {
+    margin: 12px 0;
+  }
+}
+
+:global(body):has(.modal[open]) {
+  overflow: hidden;
+}
+.modal {
+  width: min(500px, 90vw);
+  max-height: 85dvh;
+  padding: 0;
+  border: 0;
+  border-radius: 16px;
+  &::backdrop {
+    background: $overlay;
+    backdrop-filter: blur(4px);
+  }
+}
+.content {
+  padding: clamp(24px, 5vw, 44px);
+  img {
+    border-radius: 50%;
+  }
+  h2 {
+    margin: 24px 0 12px;
+  }
+  p {
+    font: 16px/1.7 $font-body;
+  }
+  button {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    border-radius: 50%;
+    background: $surface;
+    width: 42px;
+    height: 42px;
+    font: 26px $font-heading;
+    &:hover {
+      background: black;
+      color: white;
+    }
+  }
+}
+
+@keyframes enterProfile {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .profiles > article {
+    animation: enterProfile 420ms ease-out backwards;
+    &:nth-child(2) {
+      animation-delay: 70ms;
+    }
+    &:nth-child(3) {
+      animation-delay: 140ms;
+    }
+    &:focus-within {
+      opacity: 1 !important;
+      transform: none !important;
+    }
+  }
+}
