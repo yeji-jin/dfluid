@@ -79,7 +79,9 @@
     background: $surface;
     width: 42px;
     height: 42px;
-    font: 26px $font-heading;
+    display: grid;
+    place-items: center;
+    letter-spacing: normal;
     &:hover {
       background: black;
       color: white;

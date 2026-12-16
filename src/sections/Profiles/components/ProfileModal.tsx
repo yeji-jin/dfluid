@@ -33,7 +33,9 @@ export default function ProfileModal({ profile, onClose }: ProfileModalProps) {
     >
       <div className={styles.content}>
         <button type="button" aria-label="Close profile" onClick={onClose}>
-          x
+          <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
+            <path d="M3 3L15 15M15 3L3 15" stroke="currentColor" strokeWidth="2" />
+          </svg>
         </button>
         <img src={profile.image} width="108" height="108" alt={profile.alt} />
         <h2 id="profile-title">{profile.title}</h2>
